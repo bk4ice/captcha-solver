@@ -1,0 +1,131 @@
+/* 调试覆盖层（debug.overlay 开启时由 content script 动态插入） */
+.cs-debug-overlay {
+  position: fixed;
+  border: 2px solid #ff4d4f;
+  pointer-events: none;
+  z-index: 2147483647;
+}
+
+/* ================= 求解状态 UI =================
+   设计原则（客人心态）：我们是注入在别人页面里的 overlay——
+   轻、快、克制。全部 transform/opacity，合成器执行，不引发布局。 */
+
+/* 扫描框：覆盖在验证码元素上，细边框 + 扫描线循环 */
+.cs-solve-overlay {
+  position: fixed;
+  pointer-events: none;
+  z-index: 2147483646;
+  border: 1.5px solid rgba(8, 145, 178, 0.85);
+  border-radius: 4px;
+  box-sizing: border-box;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 180ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.cs-solve-overlay.cs-visible {
+  opacity: 1;
+}
+/* 扫描线：2px 高的青色亮线，垂直匀速扫描。linear 是恒定运动的唯一正确 easing */
+.cs-solve-scanline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1.5px;
+  /* 中心实心亮青 + 两端快速衰减：扫描线的读感来自锋利的亮边，
+     而不是辉光——box-shadow 模糊在复杂底色上只会糊成一团 */
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(34, 211, 238, 0.95) 18%,
+    rgba(165, 243, 252, 1) 50%,
+    rgba(34, 211, 238, 0.95) 82%,
+    transparent 100%
+  );
+  animation: cs-scan 1.4s linear infinite;
+  will-change: transform;
+}
+@keyframes cs-scan {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(var(--cs-scan-distance, 40px));
+  }
+}
+
+/* 状态徽章：左上角悬浮 chip，深色底 + 等宽字体（与设置页同一套视觉语言） */
+.cs-solve-chip {
+  position: fixed;
+  pointer-events: none;
+  z-index: 2147483647;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: rgba(9, 9, 11, 0.85);
+  color: #e4e4e7;
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  opacity: 0;
+  transform: scale(0.92);
+  transform-origin: left top;
+  transition:
+    opacity 160ms cubic-bezier(0.23, 1, 0.32, 1),
+    transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.cs-solve-chip.cs-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+/* 状态点：solving 脉冲呼吸，success 定格青色，failure 红色 */
+.cs-solve-chip::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.cs-solve-chip[data-state="solving"]::before {
+  background: #22d3ee;
+  animation: cs-pulse 1.2s ease-in-out infinite;
+}
+.cs-solve-chip[data-state="success"]::before {
+  background: #22d3ee;
+}
+.cs-solve-chip[data-state="failure"]::before {
+  background: #f87171;
+}
+.cs-solve-chip[data-state="failure"] {
+  color: #fca5a5;
+}
+@keyframes cs-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
+}
+
+/* reduced motion：扫描与脉冲全部静止，状态靠颜色与文字表达——信息不丢 */
+@media (prefers-reduced-motion: reduce) {
+  .cs-solve-scanline {
+    animation: none;
+    opacity: 0;
+  }
+  .cs-solve-chip[data-state="solving"]::before {
+    animation: none;
+  }
+  .cs-solve-overlay,
+  .cs-solve-chip {
+    transition: none;
+  }
+}

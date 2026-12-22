@@ -1,0 +1,171 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Captcha Solver 设置</title>
+    <style>
+      /* 设计 token：中性灰为骨，单一青色为 accent，反色实心按钮。
+         参照 Linear / Vercel Geist：边框代替阴影、无渐变、克制的圆角。 */
+      :root {
+        --bg: #fafafa;
+        --panel: #ffffff;
+        --panel-2: #f4f4f5;
+        --border: #e4e4e7;
+        --border-strong: #d4d4d8;
+        --text: #18181b;
+        --text-2: #52525b;
+        --muted: #a1a1aa;
+        --accent: #0891b2;
+        --accent-strong: #0e7490;
+        --accent-soft: rgba(8, 145, 178, 0.09);
+        --ring: rgba(8, 145, 178, 0.32);
+        --danger: #dc2626;
+        --success: #16a34a;
+        --warning: #b45309;
+        --btn-bg: #18181b;
+        --btn-text: #fafafa;
+        --radius: 6px;
+        --mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #09090b;
+          --panel: #121214;
+          --panel-2: #1b1b1e;
+          --border: #26262b;
+          --border-strong: #3f3f46;
+          --text: #f4f4f5;
+          --text-2: #a1a1aa;
+          --muted: #71717a;
+          --accent: #06b6d4;
+          --accent-strong: #22d3ee;
+          --accent-soft: rgba(6, 182, 212, 0.13);
+          --ring: rgba(6, 182, 212, 0.4);
+          --danger: #f87171;
+          --success: #4ade80;
+          --warning: #fbbf24;
+          --btn-bg: #fafafa;
+          --btn-text: #09090b;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family:
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          "PingFang SC",
+          "Microsoft YaHei",
+          sans-serif;
+        font-size: 13px;
+        line-height: 1.5;
+        background: var(--bg);
+        color: var(--text);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* ---- 全局控件：页面里大量原生元素，元素级样式一处生效 ---- */
+      button {
+        height: 28px;
+        padding: 0 12px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: var(--panel);
+        color: var(--text);
+        font-size: 13px;
+        font-family: inherit;
+        cursor: pointer;
+        transition:
+          border-color 0.12s,
+          background 0.12s,
+          color 0.12s;
+      }
+      button:hover:not(:disabled) {
+        border-color: var(--border-strong);
+        background: var(--panel-2);
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+      button.primary {
+        background: var(--btn-bg);
+        border-color: var(--btn-bg);
+        color: var(--btn-text);
+        font-weight: 500;
+      }
+      button.primary:hover:not(:disabled) {
+        background: var(--btn-bg);
+        border-color: var(--btn-bg);
+        opacity: 0.82;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      select:focus-visible,
+      textarea:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 3px var(--ring);
+      }
+      input[type="text"],
+      input[type="number"],
+      textarea {
+        padding: 5px 9px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: var(--panel);
+        color: var(--text);
+        font-size: 13px;
+        font-family: inherit;
+        transition: border-color 0.12s;
+      }
+      input:hover,
+      textarea:hover {
+        border-color: var(--border-strong);
+      }
+      input:focus-visible,
+      textarea:focus-visible {
+        border-color: var(--accent);
+      }
+      textarea {
+        line-height: 1.5;
+      }
+      input[type="checkbox"],
+      input[type="radio"] {
+        accent-color: var(--accent);
+        width: 14px;
+        height: 14px;
+        margin: 0;
+      }
+      a {
+        color: var(--accent-strong);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      ::selection {
+        background: var(--accent-soft);
+      }
+      /* 细滚动条，科技感克制 */
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--border-strong);
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./options.tsx"></script>
+  </body>
+</html>

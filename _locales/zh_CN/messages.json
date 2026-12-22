@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "Captcha Solver",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "验证码自动识别与填写：本地优先，离线推理",
+    "description": "Extension description"
+  }
+}

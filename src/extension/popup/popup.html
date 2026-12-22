@@ -1,0 +1,237 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      :root {
+        --bg: #ffffff;
+        --panel-2: #f4f4f5;
+        --border: #e4e4e7;
+        --border-strong: #d4d4d8;
+        --text: #18181b;
+        --text-2: #52525b;
+        --muted: #a1a1aa;
+        --accent: #0891b2;
+        --btn-bg: #18181b;
+        --btn-text: #fafafa;
+        --mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121214;
+          --panel-2: #1b1b1e;
+          --border: #26262b;
+          --border-strong: #3f3f46;
+          --text: #f4f4f5;
+          --text-2: #a1a1aa;
+          --muted: #71717a;
+          --accent: #06b6d4;
+          --btn-bg: #fafafa;
+          --btn-text: #09090b;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        width: 264px;
+        margin: 0;
+        font-family:
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          "PingFang SC",
+          "Microsoft YaHei",
+          sans-serif;
+        font-size: 13px;
+        line-height: 1.5;
+        background: var(--bg);
+        color: var(--text);
+        -webkit-font-smoothing: antialiased;
+      }
+      .header {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 10px 9px 12px;
+        border-bottom: 1px solid var(--border);
+      }
+      .brand-mark {
+        width: 16px;
+        height: 16px;
+        border-radius: 4px;
+        background: var(--accent);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .brand-name {
+        font-weight: 600;
+        font-size: 12.5px;
+        flex: 1;
+      }
+      .icon-btn {
+        width: 28px;
+        height: 28px;
+        padding: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--border);
+        background: var(--bg);
+        color: var(--text-2);
+        border-radius: 6px;
+        cursor: pointer;
+        transition: color 0.12s, border-color 0.12s, background 0.12s;
+      }
+      .icon-btn:hover {
+        color: var(--text);
+        border-color: var(--border-strong);
+        background: var(--panel-2);
+      }
+      .body {
+        padding: 12px;
+      }
+      .status-row {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        margin-bottom: 12px;
+      }
+      .detect-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--muted);
+        flex-shrink: 0;
+      }
+      .detect-dot.active {
+        background: var(--accent);
+      }
+      .detect-status {
+        flex: 1;
+        font-size: 13px;
+        color: var(--text);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      /* 自动识别开关 */
+      .switch-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        color: var(--text-2);
+        cursor: pointer;
+        user-select: none;
+        flex-shrink: 0;
+      }
+      .switch {
+        position: relative;
+        width: 30px;
+        height: 17px;
+        border-radius: 999px;
+        background: var(--border-strong);
+        transition: background 0.15s;
+      }
+      .switch::after {
+        content: "";
+        position: absolute;
+        top: 2px;
+        left: 2px;
+        width: 13px;
+        height: 13px;
+        border-radius: 50%;
+        background: #fff;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+        transition: transform 0.15s;
+      }
+      .switch.on {
+        background: var(--accent);
+      }
+      .switch.on::after {
+        transform: translateX(13px);
+      }
+      button.action {
+        width: 100%;
+        height: 30px;
+        padding: 0 12px;
+        border: 1px solid var(--btn-bg);
+        border-radius: 6px;
+        background: var(--btn-bg);
+        color: var(--btn-text);
+        font-size: 13px;
+        font-weight: 500;
+        font-family: inherit;
+        cursor: pointer;
+        transition: opacity 0.12s;
+      }
+      button.action:hover {
+        opacity: 0.82;
+      }
+      .logs-row {
+        display: none;
+        margin-top: 8px;
+      }
+      .logs-row button {
+        width: 100%;
+        height: 26px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: var(--bg);
+        color: var(--text-2);
+        font-size: 12px;
+        font-family: inherit;
+        cursor: pointer;
+      }
+      .logs-row button:hover {
+        background: var(--panel-2);
+      }
+      .status {
+        margin-top: 8px;
+        font-size: 11.5px;
+        font-family: var(--mono);
+        color: var(--text-2);
+        word-break: break-all;
+      }
+      .status:empty {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <span class="brand-mark">
+        <svg width="9" height="9" viewBox="0 0 14 14" fill="#fff">
+          <path d="M7.8 1.5L3.5 8h3l-.8 4.5L10 6.5H7l.8-5z" />
+        </svg>
+      </span>
+      <span class="brand-name">Captcha Solver</span>
+      <button id="btn-settings" class="icon-btn" title="设置">
+        <!-- heroicons cog-6-tooth：通用设置齿轮 -->
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+          <circle cx="12" cy="12" r="3" />
+        </svg>
+      </button>
+    </div>
+    <div class="body">
+      <div class="status-row">
+        <span class="detect-dot" id="detect-dot"></span>
+        <span class="detect-status" id="detect-status">…</span>
+        <label class="switch-label" id="auto-label" title="自动检测并识别页面验证码">
+          <span id="auto-text">自动</span>
+          <span class="switch" id="auto-switch" role="switch" tabindex="0" aria-checked="true"></span>
+        </label>
+      </div>
+      <button id="btn-identify" class="action">立即识别</button>
+      <div class="logs-row" id="btn-copy-logs-row">
+        <button id="btn-copy-logs" title="收集本页所有 frame 的诊断日志">复制诊断日志</button>
+      </div>
+      <div class="status" id="status"></div>
+    </div>
+    <script type="module" src="./popup.tsx"></script>
+  </body>
+</html>

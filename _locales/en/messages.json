@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "Captcha Solver",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "Local-first captcha auto-detection and auto-fill",
+    "description": "Extension description"
+  }
+}

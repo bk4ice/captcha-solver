@@ -1,0 +1,48 @@
+{
+  "name": "captcha-solver",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "predev": "node scripts/prepare-ort.mjs",
+    "dev": "vite",
+    "prebuild": "node scripts/prepare-ort.mjs",
+    "build": "tsc --noEmit && vite build",
+    "build:no-check": "vite build",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^4.3.2",
+    "onnxruntime-web": "^1.20.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0",
+    "zustand": "^5.0.1"
+  },
+  "devDependencies": {
+    "@crxjs/vite-plugin": "2.0.0-beta.29",
+    "@types/chrome": "^0.0.287",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.5"
+  },
+  "packageManager": "pnpm@9.15.4",
+  "description": "Local-first CAPTCHA solving extension: offline OCR for image CAPTCHAs, pluggable vision AI for reCAPTCHA/hCaptcha grids",
+  "license": "MIT",
+  "author": "bk4ice",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bk4ice/captcha-solver.git"
+  },
+  "keywords": [
+    "captcha",
+    "chrome-extension",
+    "ocr",
+    "recaptcha",
+    "hcaptcha",
+    "privacy"
+  ]
+}

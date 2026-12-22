@@ -1,0 +1,14 @@
+node_modules
+dist
+public/ort
+*.local
+test/fixtures/*.onnx
+test/fixtures/*.rgba
+
+# internal dev/bench harnesses — contain private endpoints, not for the public repo
+benchmark/
+promo/
+store/
+scripts/vlm-diag*.mjs
+scripts/fix-pairing*.py
+scripts/cdp-test.mjs
