@@ -1,5 +1,7 @@
 # Captcha Solver
 
+English | [简体中文](README.zh-CN.md)
+
 A Chrome extension that detects CAPTCHAs on web pages and solves them in place — image CAPTCHAs with a local OCR engine that runs entirely offline, reCAPTCHA/hCaptcha image grids through vision AI services you configure yourself.
 
 ![image captcha solved](docs/screenshots/1-image-captcha-solved.png)
@@ -87,10 +89,3 @@ The extension requests broad permissions because CAPTCHAs appear on arbitrary si
 
 [MIT](LICENSE)
 
----
-
-## 中文简介
-
-本地优先的验证码自动识别扩展。图形验证码由浏览器内的本地 OCR 引擎离线识别，图片不出设备；reCAPTCHA/hCaptcha 图像网格通过你自己配置的视觉 AI 服务识别（支持阿里云百炼、智谱、硅基流动、OpenAI、Gemini、Claude、OpenRouter，以及自部署的 Ollama / vLLM）。不收集任何数据，无遥测。设置页支持中文界面，模型下载默认提供魔搭镜像源。
-
-安装与使用见上文英文部分，命令相同。
