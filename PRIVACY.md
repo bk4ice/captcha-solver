@@ -15,7 +15,7 @@
 
 ### What you explicitly configure
 
-- If you enable **reCAPTCHA/hCaptcha grid solving**, the CAPTCHA grid images (composed screenshots of the challenge tiles) are sent to the vision AI service **you configure yourself** (e.g. your own API key for Alibaba Cloud, OpenAI, or a self-hosted vLLM endpoint). This happens only when a grid challenge is being solved, only to the endpoint you chose, and is governed by that provider's privacy policy — not ours. We operate no servers and receive nothing.
+- If you enable **reCAPTCHA/hCaptcha grid solving**, the CAPTCHA grid images (composed screenshots of the challenge tiles) are sent to the vision AI service **you configure yourself** (e.g. a cloud vision API with your own key, or a self-hosted OpenAI-compatible endpoint). This happens only when a grid challenge is being solved, only to the endpoint you chose, and is governed by that provider's privacy policy — not ours. We operate no servers and receive nothing.
 - If you never configure a vision service, no image ever leaves your device. Grid solving simply does not activate.
 
 ### What we never do
@@ -53,7 +53,7 @@ Contact: [在此填入你的联系方式或 GitHub Issues 地址]
 
 ### 由你显式配置的行为
 
-- 如果你启用了 **reCAPTCHA/hCaptcha 网格求解**，挑战网格的合成图片会被发送到**你自己配置的**视觉 AI 服务（例如你自己的阿里云/OpenAI API Key，或自建的 vLLM 端点）。这只发生在网格挑战求解时，只发往你选择的端点，并受该服务商的隐私政策约束——而非我们的。我们不运营任何服务器，什么也收不到。
+- 如果你启用了 **reCAPTCHA/hCaptcha 网格求解**，挑战网格的合成图片会被发送到**你自己配置的**视觉 AI 服务（例如带你自己 Key 的云端视觉 API，或自建的 OpenAI 兼容端点）。这只发生在网格挑战求解时，只发往你选择的端点，并受该服务商的隐私政策约束——而非我们的。我们不运营任何服务器，什么也收不到。
 - 如果你从未配置视觉服务，没有任何图片会离开你的设备，网格求解也不会激活。
 
 ### 我们永远不做的事
