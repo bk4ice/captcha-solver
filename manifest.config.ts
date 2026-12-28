@@ -4,7 +4,7 @@ export default defineManifest({
   manifest_version: 3,
   name: "__MSG_extName__",
   description: "__MSG_extDescription__",
-  version: "1.0.0",
+  version: "1.0.1",
   minimum_chrome_version: "120",
   default_locale: "zh_CN",
   permissions: ["storage", "offscreen", "alarms", "contextMenus", "unlimitedStorage", "webNavigation", "scripting", "debugger"],

@@ -1,6 +1,6 @@
 {
   "name": "captcha-solver",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "scripts": {
     "predev": "node scripts/prepare-ort.mjs",
