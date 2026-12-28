@@ -13,7 +13,7 @@ import { initHcaptchaSolver } from "./hcaptcha";
 import { solveClickSelect } from "./click-select";
 import { solveSlider } from "./slider";
 import { solveMath } from "@core/calculator";
-import { setSolveState, setSolveUiLang } from "./solve-ui";
+import { setSolveState, setSolveUiEnabled, setSolveUiLang } from "./solve-ui";
 import { DEFAULT_SETTINGS } from "@core/config";
 import { loadSettings, onSettingsChanged } from "@shared/storage";
 import type {
@@ -21,6 +21,7 @@ import type {
   RuntimeMessage,
   Settings,
   SolveOcrResponse,
+  SolveVisualResponse,
 } from "@core/types";
 
 let settings: Settings = { ...DEFAULT_SETTINGS };
@@ -35,12 +36,50 @@ let lastScanSig = "";
 const solveAttempts = new WeakMap<Element, { src: string; count: number }>();
 const MAX_SOLVE_ATTEMPTS = 3;
 
+// ---------- 视觉复核：VLM 确认候选确为验证码 ----------
+// 两段式检测的第二段：本地启发式海选（零成本），VLM 复核裁小图（付费但量少）。
+// 结论按 element+src 缓存——验证码刷新换图才重新问，避免每轮 scan 重复调付费 API。
+// 服务未配置/调用失败时 visionVerifyDead 置位，整个页面生命周期回退原行为（fail-open）。
+
+const VERIFY_PROMPT =
+  "Look at this image. Is it a CAPTCHA challenge — an image a website shows to verify the visitor is human, " +
+  "typically containing distorted characters, digits, an arithmetic expression, or a small puzzle? " +
+  "Answer with exactly one word: YES or NO.";
+
+const verifyCache = new WeakMap<Element, { src: string; ok: boolean }>();
+let visionVerifyDead = false;
+
+async function verifyWithVision(cap: DetectedCaptcha): Promise<boolean> {
+  if (!settings.visionVerify || visionVerifyDead) return true;
+  const src = cap.image instanceof HTMLImageElement ? cap.image.src : "canvas";
+  const hit = verifyCache.get(cap.element);
+  if (hit && hit.src === src) return hit.ok;
+  const dataUrl = await toDataUrl(cap).catch(() => null);
+  if (!dataUrl) return true; // 图取不出就不拦，交给求解流程自己报错
+  const res = (await chrome.runtime.sendMessage({
+    type: "solve-visual",
+    requestId: `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`,
+    dataUrl,
+    prompt: VERIFY_PROMPT,
+  } satisfies RuntimeMessage)) as SolveVisualResponse | undefined;
+  if (!res?.ok || !res.text) {
+    visionVerifyDead = true;
+    log("vision verify unavailable:", res?.error);
+    return true;
+  }
+  const ok = /^\s*yes\b/i.test(res.text);
+  verifyCache.set(cap.element, { src, ok });
+  if (!ok) log("vision verify rejected candidate");
+  return ok;
+}
+
 import { blog, exportLogs } from "./logbuf";
 const log = (...args: unknown[]) => blog("core", ...args);
 
 async function refreshSettings() {
   settings = await loadSettings();
   setSolveUiLang(settings.lang);
+  setSolveUiEnabled(settings.showSolveIndicator);
   restart();
   initIframeSolvers();
 }
@@ -140,6 +179,11 @@ async function scan() {
         if (cur && cur.count >= MAX_SOLVE_ATTEMPTS) continue;
         const attempt = (cur?.count ?? 0) + 1;
         solveAttempts.set(cap.element, { src, count: attempt });
+        if (!(await verifyWithVision(cap))) {
+          // 复核否决：次数打满封死，防止每轮 scan 重复调 VLM；src 变化自动解锁
+          solveAttempts.set(cap.element, { src, count: MAX_SOLVE_ATTEMPTS });
+          continue;
+        }
         setSolveState(cap.element, "solving");
         const err = await solveTextCaptcha(cap);
         // 成功后标记为已达上限，不再重复填写；失败留余量重试
@@ -170,6 +214,10 @@ async function scan() {
         if (cur && cur.src === src && cur.count >= MAX_SOLVE_ATTEMPTS) continue;
         const attempt = (cur?.count ?? 0) + 1;
         solveAttempts.set(cap.element, { src, count: attempt });
+        if (!(await verifyWithVision(cap))) {
+          solveAttempts.set(cap.element, { src, count: MAX_SOLVE_ATTEMPTS });
+          continue;
+        }
         setSolveState(cap.element, "solving");
         const err = await solveClickSelectCaptcha(cap);
         if (!err) {
@@ -336,6 +384,7 @@ chrome.storage.onChanged.addListener(
   onSettingsChanged((next) => {
     settings = next;
     setSolveUiLang(next.lang);
+    setSolveUiEnabled(next.showSolveIndicator);
     restart();
   }),
 );

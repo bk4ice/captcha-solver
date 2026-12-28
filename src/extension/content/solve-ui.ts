@@ -28,6 +28,20 @@ export function setSolveUiLang(l: "zh" | "en"): void {
   lang = l;
 }
 
+let uiEnabled = true;
+
+/** 页面提示总开关。关闭时新状态静默，已显示的提示全部清除 */
+export function setSolveUiEnabled(v: boolean): void {
+  uiEnabled = v;
+  if (!v) {
+    // entries 是 WeakMap 不可迭代，遍历 tracked 元素集合清理
+    for (const el of tracked) {
+      const entry = entries.get(el);
+      if (entry) removeEntry(el, entry);
+    }
+  }
+}
+
 const DISMISS_MS: Record<SolveState, number | null> = {
   solving: null, // 求解中不自动消失，由下一个状态接替
   success: 2400,
@@ -97,6 +111,7 @@ function dismiss(el: Element, entry: OverlayEntry): void {
  * success/failure 会自动淡出清理；solving 持续到下一个状态接替。
  */
 export function setSolveState(el: Element, state: SolveState): void {
+  if (!uiEnabled) return;
   let entry = entries.get(el);
   if (!entry) {
     const overlay = document.createElement("div");

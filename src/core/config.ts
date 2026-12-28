@@ -51,6 +51,8 @@ export const DEFAULT_SETTINGS: Settings = {
 
   scanIntervalMs: 2000,
   deepScan: true,
+  showSolveIndicator: false,
+  visionVerify: true,
   minSize: { w: 50, h: 20 },
   maxSize: { w: 400, h: 150 },
   keywords: {

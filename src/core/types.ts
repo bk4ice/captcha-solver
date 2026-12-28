@@ -162,6 +162,10 @@ export interface Settings {
 
   scanIntervalMs: number;
   deepScan: boolean;
+  /** 页面上是否显示求解状态提示（overlay + chip）。默认关：误检时视觉噪音大于价值 */
+  showSolveIndicator: boolean;
+  /** 用已配置的视觉模型复核检测候选，过滤误识别。服务不可用时自动回退原行为 */
+  visionVerify: boolean;
   minSize: { w: number; h: number };
   maxSize: { w: number; h: number };
   keywords: {

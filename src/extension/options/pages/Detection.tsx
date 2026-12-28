@@ -35,6 +35,32 @@ export function DetectionPage() {
             onChange={(v) => update({ deepScan: v })}
           />
         </SettingsRow>
+        <SettingsRow
+          label={zh ? "页面状态提示" : "On-page indicator"}
+          hint={
+            zh
+              ? "在检出的验证码上显示扫描框与状态角标（误检较多时可关闭）"
+              : "Show scan overlay and status chip on detected CAPTCHAs (turn off if detection is noisy)"
+          }
+        >
+          <Toggle
+            checked={settings.showSolveIndicator}
+            onChange={(v) => update({ showSolveIndicator: v })}
+          />
+        </SettingsRow>
+        <SettingsRow
+          label={zh ? "多模态复核" : "Vision verification"}
+          hint={
+            zh
+              ? "用已配置的视觉模型复核候选，过滤误识别（每次检测调用一次视觉 API，产生费用）"
+              : "Verify candidates with your configured vision model to filter false positives (one vision API call per detection)"
+          }
+        >
+          <Toggle
+            checked={settings.visionVerify}
+            onChange={(v) => update({ visionVerify: v })}
+          />
+        </SettingsRow>
         <SettingsRow label={zh ? "最小尺寸 (px)" : "Min size (px)"}>
           <div style={{ display: "flex", gap: 6, alignItems: "center" }}>
             <NumberInput
