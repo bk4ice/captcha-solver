@@ -420,6 +420,15 @@ export async function callVisionService(
             // 限流响应：换 key 重试值得，等待更久
             throw new Error(`服务限流（HTTP 429）`);
           }
+          // 模型不支持图片输入（纯文本模型配进了视觉服务槽）——vLLM/Ollama 的
+          // 典型报错是 "At most 0 image(s) may be provided" / "does not support images"，
+          // 翻译成可操作信息，别让原始 HTTP 400 吓住用户
+          if (/\b0 image|does not support images|image.*not (supported|allowed)|no image/i.test(text)) {
+            throw new Error(
+              `模型「${svc.model}」不支持图片输入——它不是多模态（VL）模型。` +
+              `视觉服务需要 VL 模型（如 Qwen-VL 系、GLM-4V、InternVL 等），请更换模型名或模型`,
+            );
+          }
           throw new Error(
             `${svc.name} HTTP ${res.status}（POST ${req.url}）: ${text.slice(0, 200)}` +
             (res.status === 404 && svc.protocol === "openai-compat" && !/\/v\d+[a-z0-9]*$/i.test(svc.baseUrl.replace(/\/+$/, ""))
