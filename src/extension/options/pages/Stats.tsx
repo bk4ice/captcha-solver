@@ -89,15 +89,6 @@ export function StatsPage() {
             }
           />
         </SettingsRow>
-        <SettingsRow
-          label={zh ? "调试覆盖层" : "Debug overlay"}
-          hint={zh ? "显示检测框/轨迹" : "Show detection boxes / trajectories"}
-        >
-          <Toggle
-            checked={settings.debug.overlay}
-            onChange={(v) => update({ debug: { ...settings.debug, overlay: v } })}
-          />
-        </SettingsRow>
       </SettingsCard>
     </div>
   );

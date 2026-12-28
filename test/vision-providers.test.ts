@@ -178,14 +178,14 @@ describe("settings v3→v4 迁移", () => {
     expect(s.activeVisionServiceId).toBe(svc.id);
   });
 
-  it("无旧配置时给默认 qwen 实例", () => {
+  it("无旧配置时不再预置服务（默认列表为空，由用户自行添加）", () => {
     const s = migrate({ version: 3 } as never);
-    expect(s.visionServices.length).toBeGreaterThanOrEqual(1);
-    expect(s.visionServices[0].baseUrl).toContain("dashscope");
+    expect(s.visionServices).toHaveLength(0);
+    expect(s.activeVisionServiceId).toBe("");
   });
 
   it("已有 visionServices 不被覆盖", () => {
-    const custom = [{ ...DEFAULT_SETTINGS.visionServices[0], id: "mine", name: "我的" }];
+    const custom = [{ ...createServiceFromPreset(VISION_PRESETS[0], "mine"), name: "我的" }];
     const s = migrate({ version: 5, visionServices: custom, activeVisionServiceId: "mine" } as never);
     expect(s.visionServices[0].id).toBe("mine");
     expect(s.activeVisionServiceId).toBe("mine");
@@ -194,7 +194,7 @@ describe("settings v3→v4 迁移", () => {
 
 describe("settings v4→v5 失效模型迁移", () => {
   const svcWith = (model: string) => ({
-    ...DEFAULT_SETTINGS.visionServices[0],
+    ...createServiceFromPreset(VISION_PRESETS[0], "svc"),
     model,
   });
 

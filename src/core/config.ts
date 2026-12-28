@@ -71,14 +71,9 @@ export const DEFAULT_SETTINGS: Settings = {
     detection: { active: "ddddocr-det", backend: "wasm", threshold: 0.1 },
   },
 
-  visionServices: [
-    {
-      ...createServiceFromPreset(VISION_PRESETS[0], "default-qwen"),
-      // 未填 key 前不算可用，但仍作为默认激活占位
-      enabled: true,
-    },
-  ],
-  activeVisionServiceId: "default-qwen",
+  // 默认空：视觉服务由用户自行添加（设置页 → 引擎中心 → 选预设），不预置占位
+  visionServices: [],
+  activeVisionServiceId: "",
 
   // 国内默认 gh 代理优先，回退 GitHub 直连（魔搭无 ddddocr 镜像，勿加）
   sourceOrder: ["ghproxy", "ghfast", "github", "hf-mirror", "huggingface"],
@@ -86,5 +81,5 @@ export const DEFAULT_SETTINGS: Settings = {
   typewriterIntervalMs: 100,
   math: { autoCalculate: true },
 
-  debug: { overlay: false, logLevel: "info" },
+  debug: { logLevel: "info" },
 };

@@ -1,11 +1,3 @@
-/* 调试覆盖层（debug.overlay 开启时由 content script 动态插入） */
-.cs-debug-overlay {
-  position: fixed;
-  border: 2px solid #ff4d4f;
-  pointer-events: none;
-  z-index: 2147483647;
-}
-
 /* ================= 求解状态 UI =================
    设计原则（客人心态）：我们是注入在别人页面里的 overlay——
    轻、快、克制。全部 transform/opacity，合成器执行，不引发布局。 */

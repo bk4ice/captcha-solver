@@ -1,6 +1,7 @@
 // chrome.storage 适配层：单一 blob + 版本迁移 + 热更新订阅。
 
 import { DEFAULT_SETTINGS, SETTINGS_KEY } from "@core/config";
+import { createServiceFromPreset, VISION_PRESETS } from "@core/vision-providers";
 import type { VisionService } from "@core/vision-providers";
 import type { Settings } from "@core/types";
 
@@ -64,7 +65,8 @@ export function migrate(raw: Partial<Settings>): Settings {
       raw.engines as { cloud?: { apiKey?: string; baseUrl?: string; model?: string; timeout?: number; retry?: number } } | undefined
     )?.cloud;
     if (legacy && (legacy.apiKey || legacy.baseUrl)) {
-      const baseSvc = base.visionServices[0];
+      // 不从 base.visionServices 取模板——默认列表已为空，模板直接由 preset 构造
+      const baseSvc = createServiceFromPreset(VISION_PRESETS[0], "legacy-migrated");
       const migrated: VisionService = {
         ...baseSvc,
         apiKeys: legacy.apiKey ?? "",

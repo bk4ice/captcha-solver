@@ -202,7 +202,7 @@ export interface Settings {
   typewriterIntervalMs: number;
   math: { autoCalculate: boolean };
 
-  debug: { overlay: boolean; logLevel: "info" | "debug" | "verbose" };
+  debug: { logLevel: "info" | "debug" | "verbose" };
 }
 
 export interface CdpDragRequest {
