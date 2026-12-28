@@ -425,8 +425,8 @@ export async function callVisionService(
           // 翻译成可操作信息，别让原始 HTTP 400 吓住用户
           if (/\b0 image|does not support images|image.*not (supported|allowed)|no image/i.test(text)) {
             throw new Error(
-              `模型「${svc.model}」不支持图片输入——它不是多模态（VL）模型。` +
-              `视觉服务需要 VL 模型（如 Qwen-VL 系、GLM-4V、InternVL 等），请更换模型名或模型`,
+              `服务端拒绝了图片输入——模型「${svc.model}」可能不是多模态（VL）模型，` +
+              `或该部署以纯文本模式启动（未开启图像输入）。请换用 VL 模型，或检查服务端多模态配置`,
             );
           }
           throw new Error(
